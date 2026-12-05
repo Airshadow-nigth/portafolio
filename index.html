@@ -1,965 +1,464 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airan Daniel Araya Solano | Soporte TI, Mecánica & Producción de Voz</title>
-    <meta name="description" content="Portafolio web y Currículum Vitae de Airan Daniel Araya Solano. Especialista en Soporte TI, Redes, Ciberseguridad, Mecánica de Motocicletas y Producción de Voz.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículum — Airan Daniel Araya Solano</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #191f2e;
+      --text: #f3f5fa;
+      --muted: #a6b0c3;
+      --border: #262e42;
+      --purple: #8b5cf6;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --gold: #eab308;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        darkBg: '#090d16',
-                        cardBg: '#111827',
-                        accentCyan: '#06b6d4',
-                        accentIndigo: '#6366f1',
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        body {
-            background-color: #090d16;
-            color: #f1f5f9;
-            -webkit-font-smoothing: antialiased;
-        }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 60px;
+    }
 
-        /* Fondo de cuadrícula tecnológica sutil */
-        .bg-grid-pattern {
-            background-image: 
-                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-        /* Resplandor ambiental */
-        .hero-glow {
-            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.18) 0%, rgba(6, 182, 212, 0.08) 35%, transparent 70%);
-        }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
 
-        /* Estilo visual cuando el Modo Edición está activo */
-        .edit-mode-active [data-editable="true"] {
-            outline: 1px dashed #38bdf8;
-            outline-offset: 4px;
-            border-radius: 6px;
-            background-color: rgba(56, 189, 248, 0.05);
-            transition: all 0.2s ease;
-        }
-        .edit-mode-active [data-editable="true"]:focus {
-            outline: 2px solid #06b6d4;
-            background-color: rgba(6, 182, 212, 0.12);
-        }
+    button.btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
 
-        /* Animación suave para tarjetas filtradas */
-        .skill-card {
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .skill-card:hover {
-            transform: translateY(-4px);
-        }
+    button.btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+      background: #20273a;
+    }
 
-        /* Estilos de impresión limpios por si el usuario o reclutador imprime la web */
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 12mm;
-            }
-            body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-reset {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border-color: #cbd5e1 !important;
-                box-shadow: none !important;
-            }
-            .text-slate-300, .text-slate-400 {
-                color: #334155 !important;
-            }
-            .text-white {
-                color: #0f172a !important;
-            }
-            section {
-                padding-top: 1.5rem !important;
-                padding-bottom: 1.5rem !important;
-                break-inside: avoid;
-            }
-        }
-    </style>
+    button.btn.primary {
+      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      border-color: transparent;
+    }
+
+    button.btn.emerald {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .cv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      padding: 32px;
+      background: linear-gradient(120deg, rgba(139, 92, 246, 0.18), rgba(249, 115, 22, 0.12) 55%, rgba(16, 185, 129, 0.12));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge.purple { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .badge.orange { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.4); }
+    .badge.emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge.gold { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.4); }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .contact-box {
+      background: rgba(11, 13, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      min-width: 260px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .copy-mini {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      border-color: var(--emerald);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .header {
+        padding: 24px 20px;
+      }
+    }
+
+    section.block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    section.block:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    ul.list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    ul.list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      position: absolute;
+      left: 0;
+      top: 9px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #121621;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .availability-box {
+      border-left: 4px solid var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      padding: 14px 16px;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #182235;
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed rgba(234, 179, 8, 0.75);
+      border-radius: 6px;
+      padding: 2px 4px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+      }
+      .toolbar, .copy-mini, .status-toast {
+        display: none !important;
+      }
+      .cv-card {
+        box-shadow: none;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+      }
+      .header, section.block, .contact-box, .chip, .availability-box {
+        background: #ffffff;
+        color: #111827;
+        border-color: #d1d5db;
+      }
+      p, .subtitle, ul.list li {
+        color: #1f2937;
+      }
+    }
+  </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
-
-    <!-- BARRA DE HERRAMIENTAS DE PUBLICACIÓN / EDICIÓN (Flotante superior discreta) -->
-    <div id="admin-toolbar" class="no-print bg-slate-950/95 border-b border-slate-800/90 px-4 py-2 text-xs text-slate-300">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
-                <span class="font-mono text-slate-400">Portafolio Web v1.0</span>
-                <span id="edit-status-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium">
-                    Modo Edición Activo (Haz clic en cualquier texto para editar)
-                </span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <button id="toggleEditBtn" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-                    <i class="fa-solid fa-pen-to-square text-cyan-400"></i>
-                    <span id="toggleEditText">Modo Edición</span>
-                </button>
-
-                <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 transition-colors cursor-pointer" title="Descarga este archivo index.html listo para subir a GitHub Pages o Netlify">
-                    <i class="fa-solid fa-code"></i>
-                    <span>Exportar Código HTML</span>
-                </button>
-
-                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-                    <i class="fa-solid fa-file-pdf text-rose-400"></i>
-                    <span>Imprimir / PDF</span>
-                </button>
-            </div>
-        </div>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <button class="btn emerald" id="editBtn" onclick="toggleEdit()">Modo Edición</button>
+      <button class="btn" onclick="exportHTML()">Exportar Código HTML</button>
+      <button class="btn primary" onclick="window.print()">Imprimir / PDF</button>
     </div>
 
-    <!-- BARRA DE NAVEGACIÓN STICKY -->
-    <nav class="no-print sticky top-0 z-40 bg-darkBg/85 backdrop-blur-lg border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Logo / Monograma -->
-            <a href="#inicio" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center font-heading font-extrabold text-white text-sm shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                    AA
-                </div>
-                <span class="font-heading font-bold text-white tracking-tight text-base sm:text-lg">
-                    Airan<span class="text-cyan-400">.dev</span>
-                </span>
-            </a>
-
-            <!-- Enlaces Desktop -->
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#sobre-mi" class="hover:text-cyan-400 transition-colors">Sobre mí</a>
-                <a href="#habilidades" class="hover:text-cyan-400 transition-colors">Habilidades</a>
-                <a href="#experiencia" class="hover:text-cyan-400 transition-colors">Experiencia y Proyectos</a>
-                <a href="#formacion" class="hover:text-cyan-400 transition-colors">Formación</a>
-                <a href="#contacto" class="px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-semibold transition-all">
-                    Contacto
-                </a>
-            </div>
-
-            <!-- Botón Menú Móvil -->
-            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Abrir menú">
-                <i class="fa-solid fa-bars text-xl"></i>
-            </button>
+    <main class="cv-card" id="cvContent">
+      <header class="header">
+        <div>
+          <div class="tag-row">
+            <span class="badge purple">Informática y Computación</span>
+            <span class="badge orange">Mecánica</span>
+            <span class="badge emerald">Disponibilidad 5x2 / Temporal</span>
+          </div>
+          <h1 data-editable>Airan Daniel Araya Solano</h1>
+          <p class="subtitle" data-editable>Soporte Técnico, Redes, Ciberseguridad y Mantenimiento Mecánico</p>
         </div>
 
-        <!-- Menú Desplegable Móvil -->
-        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
-            <a href="#sobre-mi" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Sobre mí</a>
-            <a href="#habilidades" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Habilidades</a>
-            <a href="#experiencia" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Experiencia y Proyectos</a>
-            <a href="#formacion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Formación</a>
-            <a href="#contacto" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20">Contacto</a>
-        </div>
-    </nav>
+        <aside class="contact-box">
+          <div class="contact-item">
+            <span><strong>Ubicación:</strong> <span data-editable>Purral, Goicoechea, San José, Costa Rica</span></span>
+          </div>
+          <div class="contact-item">
+            <span><strong>Correo:</strong> <span id="emailText" data-editable>airaraya05@gmail.com</span></span>
+            <button class="copy-mini" onclick="copyText('emailText', 'Correo copiado')">Copiar</button>
+          </div>
+          <div class="contact-item">
+            <span><strong>Teléfono:</strong> <span id="phoneText" data-editable>71908264</span></span>
+            <button class="copy-mini" onclick="copyText('phoneText', 'Teléfono copiado')">Copiar</button>
+          </div>
+        </aside>
+      </header>
 
-    <!-- SECCIÓN HERO / ENCABEZADO PRINCIPAL -->
-    <header id="inicio" class="relative hero-glow pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
-        <div class="max-w-5xl mx-auto text-center">
-            <!-- Badge de Disponibilidad -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium mb-6 shadow-sm">
-                <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-                <span data-editable="true">Disponible: Medio Tiempo / Temporal</span>
-            </div>
-
-            <!-- Nombre Principal -->
-            <h1 data-editable="true" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                Airan Daniel Araya Solano
-            </h1>
-
-            <!-- Tagline Técnico y Creativo -->
-            <p data-editable="true" class="mt-4 max-w-3xl mx-auto text-base sm:text-xl font-medium text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 leading-relaxed">
-                Soporte TI & Ciberseguridad <span class="text-slate-600 mx-1.5">|</span> Mecánica de Motocicletas <span class="text-slate-600 mx-1.5">|</span> Producción de Voz y Doblaje
+      <div class="grid">
+        <div>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--purple);"></span>Perfil Profesional</h2>
+            <p data-editable>
+              Técnico y estudiante en formación continua con enfoque práctico en informática, soporte técnico, redes y mecánica. Me caracterizo por resolver fallas de forma aplicada, aprender rápido en entornos reales y aportar compromiso en tareas técnicas y operativas.
             </p>
+          </section>
 
-            <!-- Ubicación y Correo Rápido -->
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs sm:text-sm text-slate-400">
-                <span class="inline-flex items-center gap-2 bg-slate-900/80 border border-slate-800 px-3.5 py-1.5 rounded-full">
-                    <i class="fa-solid fa-location-dot text-cyan-400"></i>
-                    <span data-editable="true">Purral, Goicoechea, San José, Costa Rica</span>
-                </span>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--orange);"></span>Formación y Capacitación</h2>
+            <ul class="list">
+              <li data-editable><strong>Bachillerato en Educación Media</strong> — Base académica completa y disciplina de estudio.</li>
+              <li data-editable><strong>Administración y Soporte en Redes</strong> — Primer año completado; configuración de sistemas, redes y soporte técnico.</li>
+              <li data-editable><strong>Ciberseguridad y Soporte TI</strong> — Formación enfocada en administración de sistemas, diagnóstico y seguridad informática.</li>
+              <li data-editable><strong>Mecánica de Motocicletas</strong> — Diagnóstico, mantenimiento preventivo y reparación de componentes mecánicos y eléctricos.</li>
+            </ul>
+          </section>
 
-                <div class="inline-flex items-center gap-2 bg-slate-900/80 border border-slate-800 px-3.5 py-1.5 rounded-full">
-                    <i class="fa-solid fa-envelope text-indigo-400"></i>
-                    <a href="mailto:airaraya05@gmail.com" id="hero-email" data-editable="true" class="text-slate-200 hover:text-cyan-400 transition-colors">airaraya05@gmail.com</a>
-                    <button onclick="copyEmail()" class="no-print ml-1.5 px-2 py-0.5 text-[11px] font-medium bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400 rounded-md transition-colors cursor-pointer" title="Copiar correo al portapapeles">
-                        <i class="fa-regular fa-copy mr-1"></i>Copiar Correo
-                    </button>
-                </div>
-            </div>
-
-            <!-- Botones CTA Principales -->
-            <div class="no-print mt-9 flex flex-wrap items-center justify-center gap-4">
-                <a href="#contacto" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Contactar Ahora</span>
-                </a>
-
-                <button onclick="window.print()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer">
-                    <i class="fa-solid fa-download text-cyan-400"></i>
-                    <span>Descargar CV en PDF</span>
-                </button>
-            </div>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--gold);"></span>Experiencia y Práctica Aplicada</h2>
+            <ul class="list">
+              <li data-editable><strong>Soporte Informático y Mantenimiento de Equipos</strong> — Diagnóstico de hardware y software, instalación de sistemas, respaldo y resolución de incidencias cotidianas.</li>
+              <li data-editable><strong>Mecánica y Mantenimiento Preventivo</strong> — Revisión de sistemas, cambio de partes y fluidos, ajuste básico y cuidado general de motocicletas.</li>
+            </ul>
+          </section>
         </div>
-    </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-grow">
-
-        <!-- 1. SECCIÓN SOBRE MÍ -->
-        <section id="sobre-mi" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400">
-                        <span class="w-8 h-[2px] bg-cyan-400"></span>
-                        <span>01. Perfil Profesional</span>
-                    </div>
-                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">
-                        Soluciones prácticas desde el código y las redes hasta la mecánica y el audio.
-                    </h2>
-                    <p data-editable="true" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Tengo 18 años y me apasiona entender cómo funcionan las cosas por dentro para repararlas, optimizarlas y crear proyectos desde cero. Combino una sólida base práctica en <strong class="text-white">soporte técnico informático, administración de servidores, redes y ciberseguridad</strong> con habilidades reales en <strong class="text-white">mecánica de motocicletas</strong> y <strong class="text-white">producción audiovisual y doblaje</strong>.
-                    </p>
-                    <p data-editable="true" class="text-slate-400 text-sm sm:text-base leading-relaxed">
-                        Me caracterizo por mi aprendizaje empírico y autodidacta, la capacidad de resolver fallas bajo presión y el liderazgo de equipos creativos independientes. Busco oportunidades laborales de <strong class="text-cyan-400">medio tiempo o temporales</strong> donde pueda aportar valor inmediato mientras continúo mi especialización técnica.
-                    </p>
-                </div>
-
-                <!-- Tarjetas de métricas / pilares rápidos -->
-                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                    <div class="print-reset bg-cardBg/90 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition-colors">
-                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-server"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-white text-base">TI & Redes</h3>
-                        <p class="text-xs text-slate-400 mt-1">Windows Server, Linux, Cisco CLI y soporte integral.</p>
-                    </div>
-
-                    <div class="print-reset bg-cardBg/90 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition-colors">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-white text-base">Ciberseguridad</h3>
-                        <p class="text-xs text-slate-400 mt-1">Entornos Kali Linux, conectividad segura y hardening.</p>
-                    </div>
-
-                    <div class="print-reset bg-cardBg/90 border border-slate-800 rounded-2xl p-5 hover:border-amber-500/40 transition-colors">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-wrench"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-white text-base">Mecánica Moto</h3>
-                        <p class="text-xs text-slate-400 mt-1">Diagnóstico preventivo, correctivo y sistema eléctrico.</p>
-                    </div>
-
-                    <div class="print-reset bg-cardBg/90 border border-slate-800 rounded-2xl p-5 hover:border-rose-500/40 transition-colors">
-                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-microphone-lines"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-white text-base">Voz & Doblaje</h3>
-                        <p class="text-xs text-slate-400 mt-1">Dirección creativa en Infinite Study y locución.</p>
-                    </div>
-                </div>
+        <div>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--emerald);"></span>Disponibilidad</h2>
+            <div class="availability-box" data-editable>
+              Temporal / Por Temporada o en horario 5x2 (Lunes a Viernes).
             </div>
-        </section>
+          </section>
 
-        <!-- 2. SECCIÓN HABILIDADES TÉCNICAS Y BLANDAS (CON FILTROS INTERACTIVOS) -->
-        <section id="habilidades" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-y border-slate-800/70">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <div class="inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-                        <span>02. Stack & Competencias</span>
-                    </div>
-                    <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white">
-                        Habilidades Técnicas y Blandas
-                    </h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-2">
-                        Explora mis áreas de conocimiento técnico, mecánico y creativo filtrando por categoría.
-                    </p>
-                </div>
-
-                <!-- Pestañas de Filtro -->
-                <div class="no-print flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" role="tablist">
-                    <button onclick="filterSkills('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 transition-all cursor-pointer">
-                        Todas
-                    </button>
-                    <button onclick="filterSkills('ti', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer">
-                        TI y Redes
-                    </button>
-                    <button onclick="filterSkills('mecanica', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer">
-                        Mecánica y Electrónica
-                    </button>
-                    <button onclick="filterSkills('creatividad', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer">
-                        Creatividad y Producción
-                    </button>
-                    <button onclick="filterSkills('blandas', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer">
-                        Habilidades Blandas
-                    </button>
-                </div>
-
-                <!-- Grid de Tarjetas de Habilidades -->
-                <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    
-                    <!-- Habilidad 1: Administración de Sistemas -->
-                    <div data-category="ti" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl">
-                                    <i class="fa-brands fa-windows"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-cyan-300">TI y Redes</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Administración de Sistemas</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Gestión de entornos Windows 10/11 y Windows Server 2022/2025, configuración de Active Directory, políticas de grupo (GPO) y particionado avanzado con Diskpart.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Windows Server</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Active Directory</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">GPO</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 2: Redes y Ciberseguridad -->
-                    <div data-category="ti" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-network-wired"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-indigo-300">TI y Redes</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Redes y Ciberseguridad</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Configuración básica en Cisco IOS CLI, administración remota en Kali Linux (SSH, SCP, XRDP), virtualización con VirtualBox y soporte técnico de conectividad.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Cisco IOS</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Kali Linux</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">SSH / XRDP</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 3: Hardware y Electrónica -->
-                    <div data-category="mecanica" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-amber-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-microchip"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-amber-300">Mecánica & Electrónica</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Hardware y Electrónica</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Diagnóstico de fallas físicas, reparación, mantenimiento preventivo y ensamblaje de PC, además de prototipado y programación básica con Arduino y matrices LED.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Armado PC</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Arduino</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Electrónica</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 4: Lógica de Programación -->
-                    <div data-category="ti" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-terminal"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-sky-300">TI y Redes</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Lógica de Programación</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Estructuración de algoritmos en PSeInt, pensamiento lógico orientado a resolución de problemas, scripting básico y fundamentos de desarrollo y automatización.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">PSeInt</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Algoritmos</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Automatización</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 5: Mecánica de Motocicletas -->
-                    <div data-category="mecanica" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-orange-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-motorcycle"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-orange-300">Mecánica & Electrónica</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Mecánica de Motocicletas</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Mantenimiento preventivo y correctivo en baja cilindrada: cambio de bobina estatora, retenedores, cambio de aceite, ajustes generales y revisión eléctrica.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Diagnóstico</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Sistema Eléctrico</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">110cc</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 6: Producción Audiovisual y Voz -->
-                    <div data-category="creatividad" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-rose-500/50 rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-waveform-lines fa-headphones"></i>
-                                </div>
-                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-rose-300">Creatividad & Producción</span>
-                            </div>
-                            <h3 data-editable="true" class="font-heading text-lg font-bold text-white mb-2">Producción Audiovisual y Voz</h3>
-                            <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                Locución comercial, interpretación y doblaje de personajes, limpieza y edición básica de pistas de audio, y dirección creativa de equipos multimedia.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Locución</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Doblaje</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">Edición Audio</span>
-                        </div>
-                    </div>
-
-                    <!-- Habilidad 7: Habilidades Blandas -->
-                    <div data-category="blandas" class="skill-card print-reset bg-cardBg border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between md:col-span-2 lg:col-span-3">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl shrink-0">
-                                    <i class="fa-solid fa-handshake-angle"></i>
-                                </div>
-                                <div>
-                                    <div class="flex items-center gap-2.5 mb-1">
-                                        <h3 data-editable="true" class="font-heading text-lg font-bold text-white">Habilidades Blandas y Ética de Trabajo</h3>
-                                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-slate-800 text-emerald-300">Competencias Clave</span>
-                                    </div>
-                                    <p data-editable="true" class="text-sm text-slate-400 leading-relaxed">
-                                        Resolución práctica de problemas, aprendizaje autodidacta acelerado, alta responsabilidad, liderazgo en proyectos colaborativos, comunicación asertiva y atención meticulosa al detalle.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--purple);"></span>Habilidades en Informática y Computación</h2>
+            <div class="skills-wrap" data-editable>
+              <span class="chip">Soporte TI</span>
+              <span class="chip">Administración y Soporte en Redes</span>
+              <span class="chip">Ciberseguridad básica</span>
+              <span class="chip">Sistemas Operativos Windows y Linux</span>
+              <span class="chip">Diagnóstico de PC</span>
+              <span class="chip">Configuración y Mantenimiento</span>
             </div>
-        </section>
+          </section>
 
-        <!-- 3. SECCIÓN EXPERIENCIA Y PROYECTOS PRÁCTICOS -->
-        <section id="experiencia" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-            <div class="mb-12">
-                <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-                    <span class="w-8 h-[2px] bg-cyan-400"></span>
-                    <span>03. Trayectoria Aplicada</span>
-                </div>
-                <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white">
-                    Proyectos y Experiencia Práctica
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-                    Iniciativas reales donde aplico mis conocimientos técnicos, mecánicos y de gestión creativa.
-                </p>
+          <section class="block">
+            <h2><span class="dot" style="background: var(--orange);"></span>Habilidades en Mecánica</h2>
+            <div class="skills-wrap" data-editable>
+              <span class="chip">Mecánica de Motocicletas</span>
+              <span class="chip">Mantenimiento Preventivo</span>
+              <span class="chip">Diagnóstico de Fallas</span>
+              <span class="chip">Cambio de Piezas y Fluidos</span>
+              <span class="chip">Uso de Herramientas</span>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
-                <!-- Proyecto 1 -->
-                <article class="print-reset group bg-cardBg border border-slate-800 hover:border-cyan-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-screwdriver-wrench"></i>
-                            </span>
-                            <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                                2026 – Actualidad
-                            </span>
-                        </div>
-
-                        <h3 data-editable="true" class="font-heading text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-                            Soporte Técnico Independiente (PC y Motocicletas)
-                        </h3>
-                        <p class="text-xs font-medium text-slate-400 mt-1 mb-4">Servicios Técnicos Autónomos • San José, CR</p>
-
-                        <p data-editable="true" class="text-sm text-slate-300 leading-relaxed mb-5">
-                            Mantenimiento preventivo/correctivo, diagnóstico y reparación de computadoras de escritorio y portátiles (hardware y software), así como servicio mecánico y eléctrico en motocicletas de baja cilindrada (110cc).
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Diagnóstico Hardware</span>
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Mecánica 110cc</span>
-                    </div>
-                </article>
-
-                <!-- Proyecto 2 -->
-                <article class="print-reset group bg-cardBg border border-slate-800 hover:border-rose-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-600/20 border border-rose-500/30 text-rose-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-clapperboard"></i>
-                            </span>
-                            <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">
-                                2026 – Actualidad
-                            </span>
-                        </div>
-
-                        <h3 data-editable="true" class="font-heading text-xl font-bold text-white group-hover:text-rose-400 transition-colors">
-                            Infinite Study (Fundador y Director Creativo)
-                        </h3>
-                        <p class="text-xs font-medium text-slate-400 mt-1 mb-4">Estudio Independiente de Doblaje y Locución</p>
-
-                        <p data-editable="true" class="text-sm text-slate-300 leading-relaxed mb-5">
-                            Dirección integral de proyecto independiente de doblaje y locución comercial. Coordinación de equipo multidisciplinario (editores, guionistas, animadores y talentos de voz) y producción de demos vocales.
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Liderazgo Creativo</span>
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Producción de Voz</span>
-                    </div>
-                </article>
-
-                <!-- Proyecto 3 -->
-                <article class="print-reset group bg-cardBg border border-slate-800 hover:border-indigo-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </span>
-                            <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                                Laboratorio TI
-                            </span>
-                        </div>
-
-                        <h3 data-editable="true" class="font-heading text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">
-                            Prácticas de Infraestructura y Redes
-                        </h3>
-                        <p class="text-xs font-medium text-slate-400 mt-1 mb-4">Entornos Virtualizados Linux & Windows Server</p>
-
-                        <p data-editable="true" class="text-sm text-slate-300 leading-relaxed mb-5">
-                            Despliegue y administración de servidores virtuales, implementación de Active Directory y políticas de grupo (GPO), y configuración de conectividad segura mediante SSH, SCP y XRDP entre entornos Linux y Windows.
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Windows Server</span>
-                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Kali Linux</span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 4. SECCIÓN FORMACIÓN ACADÉMICA Y CURSOS -->
-        <section id="formacion" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-y border-slate-800/70">
-            <div class="max-w-4xl mx-auto">
-                <div class="mb-12">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-                        <span class="w-8 h-[2px] bg-cyan-400"></span>
-                        <span>04. Educación</span>
-                    </div>
-                    <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white">
-                        Formación Académica y Cursos
-                    </h2>
-                </div>
-
-                <!-- Línea de tiempo vertical -->
-                <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-4 space-y-8">
-                    
-                    <!-- Curso 1 -->
-                    <div class="relative pl-7 sm:pl-9">
-                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-darkBg"></span>
-                        <div class="print-reset bg-cardBg border border-slate-800 rounded-2xl p-5 sm:p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <h3 data-editable="true" class="font-heading text-base sm:text-lg font-bold text-white">
-                                    Formación en Ciberseguridad y Soporte TI
-                                </h3>
-                                <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-                                    En curso • Sábados
-                                </span>
-                            </div>
-                            <p data-editable="true" class="text-sm text-slate-400">
-                                Capacitación especializada intensiva enfocada en seguridad informática, defensa de redes y soporte técnico avanzado.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Curso 2 -->
-                    <div class="relative pl-7 sm:pl-9">
-                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-darkBg"></span>
-                        <div class="print-reset bg-cardBg border border-slate-800 rounded-2xl p-5 sm:p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <h3 data-editable="true" class="font-heading text-base sm:text-lg font-bold text-white">
-                                    Formación en Mecánica de Motocicletas
-                                </h3>
-                                <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                                    En curso • Domingos
-                                </span>
-                            </div>
-                            <p data-editable="true" class="text-sm text-slate-400">
-                                Curso práctico dominical de diagnóstico de fallas, mantenimiento de motor, transmisión y sistemas eléctricos.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Educación 3 -->
-                    <div class="relative pl-7 sm:pl-9">
-                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-darkBg"></span>
-                        <div class="print-reset bg-cardBg border border-slate-800 rounded-2xl p-5 sm:p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <h3 data-editable="true" class="font-heading text-base sm:text-lg font-bold text-white">
-                                    Técnico en Administración y Soporte en Redes
-                                </h3>
-                                <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                                    1° Año Completado
-                                </span>
-                            </div>
-                            <p class="text-xs font-medium text-indigo-400 mb-1">Colegio Técnico Profesional (CTP) de Purral</p>
-                            <p data-editable="true" class="text-sm text-slate-400">
-                                Primer año aprobado satisfactoriamente (actualmente en pausa por finalización de ciclo lectivo).
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Educación 4 -->
-                    <div class="relative pl-7 sm:pl-9">
-                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-darkBg"></span>
-                        <div class="print-reset bg-cardBg border border-slate-800 rounded-2xl p-5 sm:p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <h3 data-editable="true" class="font-heading text-base sm:text-lg font-bold text-white">
-                                    Bachillerato en Educación Media
-                                </h3>
-                                <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                                    Completado
-                                </span>
-                            </div>
-                            <p data-editable="true" class="text-sm text-slate-400">
-                                Liceo Virgen de la Medalla Milagrosa • Rancho Redondo, Goicoechea, San José.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. SECCIÓN CONTACTO -->
-        <section id="contacto" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                
-                <!-- Información Directa -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-                            <span class="w-8 h-[2px] bg-cyan-400"></span>
-                            <span>05. Hablemos</span>
-                        </div>
-                        <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white">
-                            ¿Buscas apoyo técnico o creativo?
-                        </h2>
-                        <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-                            Estoy disponible para puestos de <strong class="text-white">medio tiempo o temporales</strong>, soporte técnico independiente o colaboraciones de locución. Escríbeme directamente.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4">
-                        <!-- Correo -->
-                        <div class="print-reset flex items-center gap-4 bg-cardBg border border-slate-800 p-4 rounded-2xl">
-                            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-xs text-slate-400">Correo Electrónico</p>
-                                <a href="mailto:airaraya05@gmail.com" class="text-sm font-semibold text-white hover:text-cyan-400 transition-colors truncate block">
-                                    airaraya05@gmail.com
-                                </a>
-                            </div>
-                            <button onclick="copyEmail()" class="no-print p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer" title="Copiar correo">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-
-                        <!-- Teléfono Editable Directamente -->
-                        <div class="print-reset flex items-center gap-4 bg-cardBg border border-slate-800 p-4 rounded-2xl">
-                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-xs text-slate-400">Teléfono / WhatsApp (Haz clic para editar)</p>
-                                <p id="contact-phone" contenteditable="true" onblur="savePhone(this.textContent)" class="text-sm font-semibold text-slate-200 focus:outline-none focus:text-cyan-400 border-b border-dashed border-slate-700 inline-block min-w-[160px]">
-                                    +506 0000-0000
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Ubicación -->
-                        <div class="print-reset flex items-center gap-4 bg-cardBg border border-slate-800 p-4 rounded-2xl">
-                            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400">Ubicación</p>
-                                <p data-editable="true" class="text-sm font-semibold text-white">Purral, Goicoechea, San José, Costa Rica</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formulario Interactivo de Mensaje -->
-                <div class="no-print lg:col-span-7 bg-cardBg border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
-                    <h3 class="font-heading text-xl font-bold text-white mb-1">Envíame un mensaje rápido</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Completa los campos y se abrirá tu cliente de correo listo para enviar a <span class="text-cyan-400">airaraya05@gmail.com</span>.</p>
-
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="senderName" class="block text-xs font-medium text-slate-300 mb-1.5">Tu Nombre o Empresa</label>
-                                <input type="text" id="senderName" required placeholder="Ej: Carlos Méndez / TechCR" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-                            </div>
-                            <div>
-                                <label for="senderSubject" class="block text-xs font-medium text-slate-300 mb-1.5">Motivo de Contacto</label>
-                                <select id="senderSubject" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-                                    <option value="Oportunidad Laboral (Medio Tiempo / Temporal)">Oportunidad Laboral (Medio Tiempo / Temporal)</option>
-                                    <option value="Servicio de Soporte Técnico PC">Servicio de Soporte Técnico PC</option>
-                                    <option value="Servicio de Mecánica de Motocicletas">Servicio de Mecánica de Motocicletas</option>
-                                    <option value="Proyecto de Locución / Doblaje">Proyecto de Locución / Doblaje</option>
-                                    <option value="Otro asunto">Otro asunto</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="senderMessage" class="block text-xs font-medium text-slate-300 mb-1.5">Mensaje</label>
-                            <textarea id="senderMessage" rows="4" required placeholder="Hola Airan, nos gustaría conversar sobre..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Preparar y Enviar Correo</span>
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-        </section>
-
+          </section>
+        </div>
+      </div>
     </main>
+  </div>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-400">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>© 2026 <strong class="text-white">Airan Daniel Araya Solano</strong>. Todos los derechos reservados.</p>
-            <p class="text-slate-500">Purral, Goicoechea, San José • Costa Rica</p>
-        </div>
-    </footer>
+  <div class="status-toast" id="toast">Listo</div>
 
-    <!-- NOTIFICACIÓN TOAST FLOTANTE -->
-    <div id="toastNotification" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 border border-cyan-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium transform transition-all">
-        <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-            <i id="toastIcon" class="fa-solid fa-check"></i>
-        </span>
-        <span id="toastMessage">Acción completada</span>
-    </div>
+  <script>
+    let editing = false;
 
-    <script>
-        let isEditMode = false;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
 
-        // Cargar teléfono guardado si existe
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const savedPhone = localStorage.getItem('airan_web_phone');
-                if (savedPhone) {
-                    document.getElementById('contact-phone').textContent = savedPhone;
-                }
-            } catch (e) {
-                console.warn('No se pudo acceder a localStorage:', e);
-            }
-        });
+    function toggleEdit() {
+      editing = !editing;
+      const editables = document.querySelectorAll('[data-editable]');
+      editables.forEach(el => {
+        el.setAttribute('contenteditable', editing ? 'true' : 'false');
+      });
+      const btn = document.getElementById('editBtn');
+      btn.textContent = editing ? 'Guardar Cambios' : 'Modo Edición';
+      showToast(editing ? 'Modo edición activado' : 'Cambios aplicados en vista');
+    }
 
-        // Guardar teléfono editado
-        function savePhone(val) {
-            const clean = val.trim();
-            if (clean) {
-                try {
-                    localStorage.setItem('airan_web_phone', clean);
-                    showToast('Número de teléfono guardado', 'fa-check');
-                } catch (e) {}
-            }
-        }
+    function copyText(elementId, message) {
+      const text = document.getElementById(elementId).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(message);
+      }).catch(() => {
+        showToast('No se pudo copiar automáticamente');
+      });
+    }
 
-        // Menú móvil
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
-        function closeMobileMenu() {
-            document.getElementById('mobileMenu').classList.add('hidden');
-        }
-
-        // Copiar correo al portapapeles (con fallback seguro para iframes)
-        function copyEmail() {
-            const email = document.getElementById('hero-email').textContent.trim();
-            const tempInput = document.createElement('input');
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Correo copiado: ${email}`, 'fa-copy');
-            } catch (err) {
-                showToast('No se pudo copiar automáticamente', 'fa-exclamation');
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Filtro interactivo de habilidades
-        function filterSkills(category, btnElement) {
-            // Actualizar estado visual de los botones
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
-                btn.classList.add('bg-slate-900', 'text-slate-300', 'font-medium', 'border', 'border-slate-800');
-            });
-
-            btnElement.classList.remove('bg-slate-900', 'text-slate-300', 'font-medium', 'border', 'border-slate-800');
-            btnElement.classList.add('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
-
-            // Filtrar tarjetas
-            const cards = document.querySelectorAll('#skillsGrid > .skill-card');
-            cards.forEach(card => {
-                if (category === 'all' || card.dataset.category === category) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
-
-        // Formulario de contacto -> abre mailto prellenado y muestra confirmación
-        function handleContactSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('senderName').value.trim();
-            const subject = document.getElementById('senderSubject').value;
-            const message = document.getElementById('senderMessage').value.trim();
-            const targetEmail = document.getElementById('hero-email').textContent.trim();
-
-            const fullBody = `Hola Airan,\n\nSoy ${name}.\n\n${message}\n\nSaludos.`;
-            const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject + ' - ' + name)}&body=${encodeURIComponent(fullBody)}`;
-
-            showToast('Abriendo tu aplicación de correo...', 'fa-paper-plane');
-            window.location.href = mailtoUrl;
-        }
-
-        // Alternar Modo Edición en Vivo
-        function toggleEditMode() {
-            isEditMode = !isEditMode;
-            const editableElements = document.querySelectorAll('[data-editable="true"]');
-            const badge = document.getElementById('edit-status-badge');
-            const btnText = document.getElementById('toggleEditText');
-
-            if (isEditMode) {
-                document.body.classList.add('edit-mode-active');
-                editableElements.forEach(el => el.setAttribute('contenteditable', 'true'));
-                badge.classList.remove('hidden');
-                btnText.textContent = 'Finalizar Edición';
-                showToast('Modo Edición activado: haz clic sobre cualquier texto', 'fa-pen');
-            } else {
-                document.body.classList.remove('edit-mode-active');
-                editableElements.forEach(el => el.removeAttribute('contenteditable'));
-                badge.classList.add('hidden');
-                btnText.textContent = 'Modo Edición';
-                showToast('Cambios aplicados en pantalla', 'fa-check');
-            }
-        }
-
-        // Exportar archivo HTML limpio y listo para publicar en GitHub Pages / Netlify / Vercel
-        function downloadStandaloneHTML() {
-            // Si estaba en modo edición, desactivarlo temporalmente antes de clonar
-            const wasEditing = isEditMode;
-            if (wasEditing) toggleEditMode();
-
-            const docClone = document.documentElement.cloneNode(true);
-            
-            // Eliminar la barra de herramientas de edición del archivo exportado para que quede como sitio público puro
-            const toolbar = docClone.querySelector('#admin-toolbar');
-            if (toolbar) toolbar.remove();
-
-            // Limpiar atributos contenteditable residuales
-            docClone.querySelectorAll('[contenteditable]').forEach(el => {
-                if (el.id !== 'contact-phone') {
-                    el.removeAttribute('contenteditable');
-                }
-            });
-
-            const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast('Archivo index.html descargado listo para publicar', 'fa-download');
-        }
-
-        // Mostrar notificación toast
-        let toastTimeout;
-        function showToast(msg, iconClass = 'fa-check') {
-            const toast = document.getElementById('toastNotification');
-            const toastMsg = document.getElementById('toastMessage');
-            const toastIcon = document.getElementById('toastIcon');
-
-            toastMsg.textContent = msg;
-            toastIcon.className = `fa-solid ${iconClass}`;
-
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3500);
-        }
-    </script>
+    function exportHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const htmlStr = '<!DOCTYPE html>
+' + clone.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'curriculum-airan-daniel-araya-solano.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo HTML descargado');
+    }
+  </script>
 </body>
 </html>
